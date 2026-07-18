@@ -1,0 +1,134 @@
+---
+import Base from "../layouts/Base.astro";
+import AppCard from "../components/AppCard.astro";
+import { getCollection } from "astro:content";
+
+const apps = (await getCollection("apps"))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const shipped = apps.filter((a) => a.data.status === "shipped");
+const building = apps.filter((a) => a.data.status === "building");
+const other = apps.filter((a) => a.data.status === "roadmap" || a.data.status === "media");
+---
+<Base title="Adventures in Applications" description="A portfolio of independent software products by Kim Sprott — bridge learning, dive logging, consumer-law tools, marketplaces, and more.">
+  <!-- Hero -->
+  <section class="relative bg-grid rounded-3xl border border-ink-800 px-6 py-24 md:px-16 md:py-32 overflow-hidden">
+    <div class="relative z-10 max-w-3xl">
+      <div class="mb-6 chip" data-status="shipped">
+        <span class="chip-dot"></span>
+        Independent portfolio · 2026
+      </div>
+      <h1 class="text-4xl md:text-6xl font-medium tracking-tight text-ink-50 leading-[1.05]">
+        A portfolio of<br />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-300 via-accent-400 to-accent-500">
+          independent software products.
+        </span>
+      </h1>
+      <p class="mt-6 text-lg md:text-xl text-ink-200 max-w-2xl leading-relaxed">
+        Adventures in Applications is the parent brand for a small, deliberate
+        set of apps and tools built by <a href="/about" class="text-ink-50 underline decoration-ink-500 underline-offset-4 hover:decoration-accent-400 transition">Kim Sprott</a>.
+        Every product is picked for the same reason: a job worth doing that a
+        one-person operation can actually do well.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/apps" class="inline-flex items-center gap-2 rounded-full bg-ink-50 px-5 py-2.5 text-sm font-medium text-ink-950 hover:bg-white transition">
+          Browse the portfolio
+          <span>→</span>
+        </a>
+        <a href="/about" class="inline-flex items-center gap-2 rounded-full border border-ink-700 px-5 py-2.5 text-sm text-ink-100 hover:border-ink-500 transition">
+          About the founder
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shipped -->
+  {shipped.length > 0 && (
+    <section class="mt-24">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-ink-400 mb-2">01 · In the wild</div>
+          <h2 class="text-2xl md:text-3xl font-medium text-ink-50">Shipped products</h2>
+        </div>
+        <a href="/apps" class="text-sm text-ink-300 hover:text-ink-50 transition">All apps →</a>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {shipped.map((app) => (
+          <AppCard
+            slug={app.id.replace(/\.mdx$/, "")}
+            name={app.data.name}
+            tagline={app.data.tagline}
+            status={app.data.status}
+            category={app.data.category}
+            accent={app.data.accent}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Building -->
+  {building.length > 0 && (
+    <section class="mt-16">
+      <div class="mb-8">
+        <div class="font-mono text-xs uppercase tracking-widest text-ink-400 mb-2">02 · In progress</div>
+        <h2 class="text-2xl md:text-3xl font-medium text-ink-50">Currently building</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        {building.map((app) => (
+          <AppCard
+            slug={app.id.replace(/\.mdx$/, "")}
+            name={app.data.name}
+            tagline={app.data.tagline}
+            status={app.data.status}
+            category={app.data.category}
+            accent={app.data.accent}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Other -->
+  {other.length > 0 && (
+    <section class="mt-16">
+      <div class="mb-8">
+        <div class="font-mono text-xs uppercase tracking-widest text-ink-400 mb-2">03 · Adjacent</div>
+        <h2 class="text-2xl md:text-3xl font-medium text-ink-50">Roadmap &amp; media</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {other.map((app) => (
+          <AppCard
+            slug={app.id.replace(/\.mdx$/, "")}
+            name={app.data.name}
+            tagline={app.data.tagline}
+            status={app.data.status}
+            category={app.data.category}
+            accent={app.data.accent}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Founder note snippet -->
+  <section class="mt-24 rounded-3xl border border-ink-800 bg-ink-900/40 p-8 md:p-12">
+    <div class="max-w-3xl">
+      <div class="font-mono text-xs uppercase tracking-widest text-ink-400 mb-4">Founder note</div>
+      <p class="text-lg md:text-xl text-ink-100 leading-relaxed">
+        &ldquo;The thesis is small: pick problems where a single, focused operator
+        can outbuild a whole team, because the interesting work is in getting
+        the details right — not in coordinating around them.&rdquo;
+      </p>
+      <div class="mt-6 flex items-center gap-3">
+        <div class="h-8 w-8 rounded-full bg-gradient-to-br from-accent-400 to-accent-500"></div>
+        <div class="font-mono text-sm text-ink-200">
+          Kim Sprott <span class="text-ink-500">· Founder</span>
+        </div>
+      </div>
+      <a href="/about" class="mt-6 inline-flex items-center gap-2 text-sm text-ink-300 hover:text-ink-50 transition">
+        Read the full note →
+      </a>
+    </div>
+  </section>
+</Base>

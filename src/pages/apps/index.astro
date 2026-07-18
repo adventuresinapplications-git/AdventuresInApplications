@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import AppCard from "../../components/AppCard.astro";
+import { getCollection } from "astro:content";
+
+const apps = (await getCollection("apps"))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="All apps — Adventures in Applications" path="/apps">
+  <section class="pt-8 pb-12">
+    <div class="font-mono text-xs uppercase tracking-widest text-ink-400 mb-3">Portfolio</div>
+    <h1 class="text-4xl md:text-5xl font-medium tracking-tight text-ink-50 mb-4">All apps</h1>
+    <p class="text-lg text-ink-200 max-w-2xl leading-relaxed">
+      Every product built or in progress under Adventures in Applications.
+      Status is honest — shipped means public and usable today; building means
+      real code, not a landing page.
+    </p>
+  </section>
+
+  <section class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    {apps.map((app) => (
+      <AppCard
+        slug={app.id.replace(/\.mdx$/, "")}
+        name={app.data.name}
+        tagline={app.data.tagline}
+        status={app.data.status}
+        category={app.data.category}
+        accent={app.data.accent}
+      />
+    ))}
+  </section>
+</Base>

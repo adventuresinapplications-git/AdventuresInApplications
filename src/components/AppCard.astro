@@ -1,0 +1,43 @@
+---
+interface Props {
+  slug: string;
+  name: string;
+  tagline: string;
+  status: "shipped" | "building" | "roadmap" | "media";
+  category: string;
+  accent: string;
+}
+const { slug, name, tagline, status, category, accent } = Astro.props;
+
+const statusLabel = {
+  shipped: "Shipped",
+  building: "Building",
+  roadmap: "Roadmap",
+  media: "Media",
+}[status];
+---
+<a
+  href={`/apps/${slug}`}
+  class="group relative flex flex-col rounded-2xl border border-ink-800 bg-ink-900/60 p-6 hover:border-ink-600 hover:bg-ink-900 transition"
+>
+  <div class="absolute inset-x-0 top-0 h-px opacity-60 group-hover:opacity-100 transition"
+       style={`background: linear-gradient(90deg, transparent, ${accent}, transparent)`}></div>
+
+  <div class="flex items-center justify-between mb-4">
+    <span class="chip" data-status={status}>
+      <span class="chip-dot"></span>
+      {statusLabel}
+    </span>
+    <span class="font-mono text-[0.65rem] uppercase tracking-widest text-ink-400">{category}</span>
+  </div>
+
+  <h3 class="text-xl font-medium text-ink-50 mb-2 group-hover:text-white transition">
+    {name}
+  </h3>
+  <p class="text-sm text-ink-300 leading-relaxed flex-1">{tagline}</p>
+
+  <div class="mt-6 flex items-center gap-2 text-sm font-mono text-ink-300 group-hover:text-ink-100 transition">
+    <span>Read more</span>
+    <span class="transition group-hover:translate-x-1">→</span>
+  </div>
+</a>

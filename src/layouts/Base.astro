@@ -1,0 +1,74 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  path?: string;
+}
+
+const { title, description = "Adventures in Applications — a portfolio of independent software products by Kim Sprott.", path = "/" } = Astro.props;
+const canonical = new URL(path, Astro.site).toString();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://rsms.me/" />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Adventures in Applications",
+      "url": "https://adventuresinapplications.com",
+      "founder": { "@type": "Person", "name": "Kim Sprott" },
+      "email": "kimsprott@icloud.com"
+    })} />
+  </head>
+  <body>
+    <div class="mx-auto max-w-6xl px-6">
+      <header class="flex items-center justify-between py-6">
+        <a href="/" class="group flex items-center gap-2 text-sm font-mono tracking-tight text-ink-100">
+          <span class="inline-block h-2 w-2 rounded-full bg-accent-400 shadow-[0_0_10px_var(--color-accent-400)] group-hover:scale-125 transition"></span>
+          <span>adventures<span class="text-ink-400">/</span>in<span class="text-ink-400">/</span>applications</span>
+        </a>
+        <nav class="flex items-center gap-6 text-sm text-ink-200">
+          <a href="/apps" class="hover:text-ink-50 transition">Apps</a>
+          <a href="/about" class="hover:text-ink-50 transition">About</a>
+          <a href="/press" class="hover:text-ink-50 transition">Press</a>
+          <a href="/contact" class="hover:text-ink-50 transition">Contact</a>
+        </nav>
+      </header>
+
+      <main class="pb-24">
+        <slot />
+      </main>
+
+      <footer class="border-t border-ink-800 py-10 text-sm text-ink-400 flex flex-wrap items-center justify-between gap-4">
+        <div class="font-mono">
+          © {new Date().getFullYear()} Adventures in Applications
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="mailto:kimsprott@icloud.com" class="hover:text-ink-100 transition">kimsprott@icloud.com</a>
+          <a href="https://github.com/SuitYourPartner-git" class="hover:text-ink-100 transition" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

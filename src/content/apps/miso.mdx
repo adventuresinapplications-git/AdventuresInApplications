@@ -1,0 +1,19 @@
+---
+name: "Miso"
+tagline: "Save a recipe from any TikTok in one share-sheet tap."
+status: "building"
+category: "Personal Tools"
+order: 50
+accent: "#84cc16"
+stack: ["iOS Expo", "Modal", "Groq", "Claude Haiku", "Supabase"]
+---
+
+Miso is a personal recipe vault built around one gesture: tap Share on a TikTok
+cooking video, pick Miso, and a full structured recipe — title, ingredients,
+step-by-step method, timing — lands in your library within seconds.
+
+The pipeline runs on Modal for compute, Groq for fast transcription, and Claude
+Haiku for the final extraction into structured recipe JSON. Everything lives in
+Supabase behind the user's account. MVP is intentionally personal-use only;
+the productized version comes after the underlying extraction quality proves
+itself in daily use.

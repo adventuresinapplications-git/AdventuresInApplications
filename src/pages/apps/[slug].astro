@@ -1,0 +1,80 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const apps = await getCollection("apps");
+  return apps.map((app) => ({
+    params: { slug: app.id.replace(/\.mdx$/, "") },
+    props: { app },
+  }));
+}
+
+const { app } = Astro.props;
+const { Content } = await render(app);
+
+const statusLabel = {
+  shipped: "Shipped",
+  building: "Building",
+  roadmap: "Roadmap",
+  media: "Media",
+}[app.data.status];
+---
+<Base
+  title={`${app.data.name} — Adventures in Applications`}
+  description={app.data.tagline}
+  path={`/apps/${app.id.replace(/\.mdx$/, "")}`}
+>
+  <article class="pt-8 pb-16 max-w-3xl">
+    <a href="/apps" class="inline-flex items-center gap-2 text-sm font-mono text-ink-400 hover:text-ink-100 transition mb-8">
+      <span>←</span> All apps
+    </a>
+
+    <div class="flex flex-wrap items-center gap-3 mb-6">
+      <span class="chip" data-status={app.data.status}>
+        <span class="chip-dot"></span>
+        {statusLabel}
+      </span>
+      <span class="chip">{app.data.category}</span>
+      {app.data.codename && (
+        <span class="chip">
+          codename · {app.data.codename}
+        </span>
+      )}
+    </div>
+
+    <h1 class="text-4xl md:text-5xl font-medium tracking-tight text-ink-50 mb-4">
+      {app.data.name}
+    </h1>
+    <p class="text-xl text-ink-200 leading-relaxed mb-10">
+      {app.data.tagline}
+    </p>
+
+    <div class="app-body">
+      <Content />
+    </div>
+
+    {(app.data.url || app.data.stack.length > 0) && (
+      <div class="mt-12 grid gap-8 sm:grid-cols-2 border-t border-ink-800 pt-8">
+        {app.data.url && (
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest text-ink-400 mb-3">Live</div>
+            <a href={app.data.url} class="text-accent-400 hover:text-accent-300 transition break-all" rel="noopener">
+              {app.data.url.replace(/^https?:\/\//, "")} →
+            </a>
+          </div>
+        )}
+        {app.data.stack.length > 0 && (
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest text-ink-400 mb-3">Stack</div>
+            <ul class="flex flex-wrap gap-2">
+              {app.data.stack.map((s) => (
+                <li class="text-sm font-mono text-ink-200 bg-ink-800 border border-ink-700 rounded-md px-2 py-1">{s}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    )}
+  </article>
+</Base>
