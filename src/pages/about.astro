@@ -1,78 +1,46 @@
 ---
 import Base from "../layouts/Base.astro";
 ---
-<Base title="About — Adventures in Applications" path="/about">
-  <article class="pt-8 pb-16 max-w-3xl">
-    <div class="font-mono text-xs uppercase tracking-widest text-ink-400 mb-3">About</div>
-    <h1 class="text-4xl md:text-5xl font-medium tracking-tight text-ink-50 mb-8">
-      A portfolio, built the long way.
+<Base title="About. Adventures in Applications." path="/about">
+  <article>
+    <h1 class="font-serif text-5xl md:text-6xl text-ink-900 leading-[1.05]">
+      About.
     </h1>
 
-    <div class="space-y-6 text-lg text-ink-200 leading-relaxed">
+    <div class="mt-12 editorial">
       <p>
-        Adventures in Applications is the parent brand for a small set of
-        independent software products built by <strong class="text-ink-50">Kim Sprott</strong>,
-        based in Arizona. Each product ships under its own name — SuitYourPartner
-        for the bridge learners, SeaCharted for the Cozumel divers, and so on —
-        but they share a single operator, a single technical spine, and a single
-        thesis:
+        Adventures in Applications is the parent brand for a small, deliberate set of independent software products built by <strong>Kim Sprott</strong>, based in Arizona. Each product ships under its own name (SuitYourPartner for bridge learners, SeaCharted for Cozumel divers, and so on), but they share a single operator, a single technical spine, and a single thesis.
       </p>
-      <blockquote class="border-l-2 border-accent-500 pl-6 text-ink-100 italic">
-        Pick problems where a single, focused operator can outbuild a whole
-        team, because the interesting work is in getting the details right —
-        not in coordinating around them.
+
+      <blockquote>
+        Pick problems where one focused operator can outbuild a whole team, because the interesting work is in getting the details right, not coordinating around them.
       </blockquote>
+
       <p>
-        The portfolio is deliberate. Products aren&rsquo;t added because they&rsquo;re
-        trendy; they&rsquo;re added when a real job in a real domain shows up that
-        the shared platform can serve without needing a bigger team. That
-        platform — auth, billing, telemetry, edge functions, deploy pipelines —
-        gets built once and amortized across everything.
-      </p>
-      <p>
-        Some products are already shipped. Some are in active build. Some are
-        roadmap. All of them are treated the same way: honest about status,
-        honest about who they&rsquo;re for, honest about what they do.
+        The portfolio is deliberate. Products are not added because they are trendy. They are added when a real job in a real domain shows up that the shared platform can serve without needing a bigger team. That platform (auth, billing, telemetry, edge functions, deploy pipelines) gets built once and amortized across everything.
       </p>
 
-      <h2 class="text-2xl md:text-3xl font-medium text-ink-50 pt-8">
-        What ties the portfolio together
-      </h2>
+      <p>
+        Some products are already shipped. Some are in active build. Some are on the roadmap. All of them are treated the same way: honest about status, honest about who they are for, honest about what they do.
+      </p>
 
-      <ul class="space-y-4">
-        <li class="flex gap-4">
-          <span class="mt-1 flex-shrink-0 h-6 w-6 rounded-full bg-accent-500/20 border border-accent-500 flex items-center justify-center font-mono text-xs text-accent-300">1</span>
-          <div>
-            <strong class="text-ink-50">A shared technical platform.</strong>
-            Supabase for auth and data; Stripe for billing; Vercel for deploys;
-            PostHog for telemetry; a common set of edge functions. New products
-            plug in instead of starting from scratch.
-          </div>
-        </li>
-        <li class="flex gap-4">
-          <span class="mt-1 flex-shrink-0 h-6 w-6 rounded-full bg-accent-500/20 border border-accent-500 flex items-center justify-center font-mono text-xs text-accent-300">2</span>
-          <div>
-            <strong class="text-ink-50">A common editorial voice.</strong>
-            Sober, specific, honest about what works and what doesn&rsquo;t.
-            No marketing weasel-words; no fake urgency; no dark patterns.
-          </div>
-        </li>
-        <li class="flex gap-4">
-          <span class="mt-1 flex-shrink-0 h-6 w-6 rounded-full bg-accent-500/20 border border-accent-500 flex items-center justify-center font-mono text-xs text-accent-300">3</span>
-          <div>
-            <strong class="text-ink-50">A single operator with taste.</strong>
-            Every product decision — from feature scope to onboarding copy —
-            passes through the same person. That&rsquo;s the constraint; it&rsquo;s
-            also the point.
-          </div>
-        </li>
-      </ul>
+      <h2>What ties the portfolio together.</h2>
 
-      <div class="pt-8">
-        <a href="/apps" class="inline-flex items-center gap-2 rounded-full bg-ink-50 px-5 py-2.5 text-sm font-medium text-ink-950 hover:bg-white transition">
-          Browse the portfolio →
-        </a>
-      </div>
+      <p>
+        <strong>A shared technical platform.</strong> Supabase for auth and data. Stripe for billing. Vercel for deploys. PostHog for telemetry. A common set of edge functions. New products plug in instead of starting from scratch.
+      </p>
+
+      <p>
+        <strong>A common editorial voice.</strong> Sober, specific, honest about what works and what does not. No marketing weasel-words. No fake urgency. No dark patterns.
+      </p>
+
+      <p>
+        <strong>A single operator with taste.</strong> Every product decision, from feature scope to onboarding copy, passes through the same person. That is the constraint. It is also the point.
+      </p>
+
+      <p>
+        <a href="/">Return to the portfolio</a>.
+      </p>
     </div>
   </article>
 </Base>

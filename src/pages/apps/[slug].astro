@@ -3,75 +3,68 @@ import Base from "../../layouts/Base.astro";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
-  const apps = await getCollection("apps");
-  return apps.map((app) => ({
+  const apps = (await getCollection("apps"))
+    .sort((a, b) => a.data.order - b.data.order);
+  return apps.map((app, i) => ({
     params: { slug: app.id.replace(/\.mdx$/, "") },
-    props: { app },
+    props: { app, index: i },
   }));
 }
 
-const { app } = Astro.props;
+const { app, index } = Astro.props;
 const { Content } = await render(app);
+const numStr = String(index + 1).padStart(2, "0");
 
 const statusLabel = {
   shipped: "Shipped",
-  building: "Building",
-  roadmap: "Roadmap",
-  media: "Media",
+  building: "In progress",
+  roadmap: "On the roadmap",
+  media: "Media property",
 }[app.data.status];
 ---
 <Base
-  title={`${app.data.name} — Adventures in Applications`}
+  title={`${app.data.name}. Adventures in Applications.`}
   description={app.data.tagline}
   path={`/apps/${app.id.replace(/\.mdx$/, "")}`}
 >
-  <article class="pt-8 pb-16 max-w-3xl">
-    <a href="/apps" class="inline-flex items-center gap-2 text-sm font-mono text-ink-400 hover:text-ink-100 transition mb-8">
-      <span>←</span> All apps
+  <article class="pb-8">
+    <a href="/" class="text-sm text-ink-400 hover:text-accent transition">
+      ← Adventures in Applications
     </a>
 
-    <div class="flex flex-wrap items-center gap-3 mb-6">
-      <span class="chip" data-status={app.data.status}>
-        <span class="chip-dot"></span>
-        {statusLabel}
-      </span>
-      <span class="chip">{app.data.category}</span>
-      {app.data.codename && (
-        <span class="chip">
-          codename · {app.data.codename}
-        </span>
-      )}
+    <div class="mt-12 flex items-baseline gap-6 text-xs uppercase tracking-widest text-ink-400 tabular">
+      <span>{numStr}</span>
+      <span>{statusLabel}</span>
+      <span>{app.data.category}</span>
+      {app.data.codename && <span>Codename: {app.data.codename}</span>}
     </div>
 
-    <h1 class="text-4xl md:text-5xl font-medium tracking-tight text-ink-50 mb-4">
-      {app.data.name}
+    <h1 class="mt-4 font-serif text-5xl md:text-6xl text-ink-900 leading-[1.05]">
+      {app.data.name}.
     </h1>
-    <p class="text-xl text-ink-200 leading-relaxed mb-10">
+
+    <p class="mt-6 font-serif italic text-2xl text-ink-700 leading-tight max-w-xl" style="font-variation-settings: 'opsz' 40;">
       {app.data.tagline}
     </p>
 
-    <div class="app-body">
+    <div class="mt-12 editorial">
       <Content />
     </div>
 
     {(app.data.url || app.data.stack.length > 0) && (
-      <div class="mt-12 grid gap-8 sm:grid-cols-2 border-t border-ink-800 pt-8">
+      <div class="mt-16 pt-8 border-t border-rule grid gap-8 sm:grid-cols-2">
         {app.data.url && (
           <div>
-            <div class="font-mono text-xs uppercase tracking-widest text-ink-400 mb-3">Live</div>
-            <a href={app.data.url} class="text-accent-400 hover:text-accent-300 transition break-all" rel="noopener">
-              {app.data.url.replace(/^https?:\/\//, "")} →
+            <div class="text-xs uppercase tracking-widest text-ink-400 mb-2">Live at</div>
+            <a href={app.data.url} class="text-accent hover:text-accent-hover break-all" rel="noopener">
+              {app.data.url.replace(/^https?:\/\//, "")}
             </a>
           </div>
         )}
         {app.data.stack.length > 0 && (
           <div>
-            <div class="font-mono text-xs uppercase tracking-widest text-ink-400 mb-3">Stack</div>
-            <ul class="flex flex-wrap gap-2">
-              {app.data.stack.map((s) => (
-                <li class="text-sm font-mono text-ink-200 bg-ink-800 border border-ink-700 rounded-md px-2 py-1">{s}</li>
-              ))}
-            </ul>
+            <div class="text-xs uppercase tracking-widest text-ink-400 mb-2">Built with</div>
+            <p class="text-ink-700 text-sm leading-relaxed">{app.data.stack.join(", ")}.</p>
           </div>
         )}
       </div>

@@ -1,32 +1,42 @@
 ---
 import Base from "../../layouts/Base.astro";
-import AppCard from "../../components/AppCard.astro";
 import { getCollection } from "astro:content";
 
 const apps = (await getCollection("apps"))
   .sort((a, b) => a.data.order - b.data.order);
----
-<Base title="All apps — Adventures in Applications" path="/apps">
-  <section class="pt-8 pb-12">
-    <div class="font-mono text-xs uppercase tracking-widest text-ink-400 mb-3">Portfolio</div>
-    <h1 class="text-4xl md:text-5xl font-medium tracking-tight text-ink-50 mb-4">All apps</h1>
-    <p class="text-lg text-ink-200 max-w-2xl leading-relaxed">
-      Every product built or in progress under Adventures in Applications.
-      Status is honest — shipped means public and usable today; building means
-      real code, not a landing page.
-    </p>
-  </section>
 
-  <section class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-    {apps.map((app) => (
-      <AppCard
-        slug={app.id.replace(/\.mdx$/, "")}
-        name={app.data.name}
-        tagline={app.data.tagline}
-        status={app.data.status}
-        category={app.data.category}
-        accent={app.data.accent}
-      />
-    ))}
+const num = (i: number) => String(i + 1).padStart(2, "0");
+
+const statusLabel = {
+  shipped: "Shipped",
+  building: "In progress",
+  roadmap: "On the roadmap",
+  media: "Media property",
+};
+---
+<Base title="All apps. Adventures in Applications." path="/apps">
+  <h1 class="font-serif text-5xl md:text-6xl text-ink-900 leading-[1.05]">
+    All apps.
+  </h1>
+  <p class="mt-6 text-lg text-ink-500 leading-relaxed max-w-md">
+    Every product built or in progress under the Adventures in Applications umbrella.
+  </p>
+
+  <section class="mt-16">
+    {apps.map((app, i) => {
+      const slug = app.id.replace(/\.mdx$/, "");
+      return (
+        <a href={`/apps/${slug}`} class="index-row">
+          <span class="index-num">{num(i)}</span>
+          <div class="index-body">
+            <div class="index-heading">
+              <span class="index-name">{app.data.name}.</span>
+              <span class="index-status">{statusLabel[app.data.status]}</span>
+            </div>
+            <p class="index-tagline">{app.data.tagline}</p>
+          </div>
+        </a>
+      );
+    })}
   </section>
 </Base>

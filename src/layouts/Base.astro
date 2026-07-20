@@ -7,7 +7,11 @@ interface Props {
   path?: string;
 }
 
-const { title, description = "Adventures in Applications — a portfolio of independent software products by Kim Sprott.", path = "/" } = Astro.props;
+const {
+  title,
+  description = "A portfolio of independent software products by Kim Sprott.",
+  path = "/",
+} = Astro.props;
 const canonical = new URL(path, Astro.site).toString();
 ---
 <!doctype html>
@@ -26,11 +30,9 @@ const canonical = new URL(path, Astro.site).toString();
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preconnect" href="https://rsms.me/" />
-    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" />
 
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -42,17 +44,15 @@ const canonical = new URL(path, Astro.site).toString();
     })} />
   </head>
   <body>
-    <div class="mx-auto max-w-6xl px-6">
-      <header class="flex items-center justify-between py-6">
-        <a href="/" class="group flex items-center gap-2 text-sm font-mono tracking-tight text-ink-100">
-          <span class="inline-block h-2 w-2 rounded-full bg-accent-400 shadow-[0_0_10px_var(--color-accent-400)] group-hover:scale-125 transition"></span>
-          <span>adventures<span class="text-ink-400">/</span>in<span class="text-ink-400">/</span>applications</span>
+    <div class="mx-auto max-w-2xl px-6">
+      <header class="flex items-baseline justify-between pt-10 pb-16">
+        <a href="/" class="font-serif text-lg text-ink-900 hover:text-accent transition">
+          Adventures in Applications
         </a>
-        <nav class="flex items-center gap-6 text-sm text-ink-200">
-          <a href="/apps" class="hover:text-ink-50 transition">Apps</a>
-          <a href="/about" class="hover:text-ink-50 transition">About</a>
-          <a href="/press" class="hover:text-ink-50 transition">Press</a>
-          <a href="/contact" class="hover:text-ink-50 transition">Contact</a>
+        <nav class="flex items-center gap-6 text-sm text-ink-500">
+          <a href="/about" class="hover:text-accent transition">About</a>
+          <a href="/press" class="hover:text-accent transition">Press</a>
+          <a href="/contact" class="hover:text-accent transition">Contact</a>
         </nav>
       </header>
 
@@ -60,14 +60,13 @@ const canonical = new URL(path, Astro.site).toString();
         <slot />
       </main>
 
-      <footer class="border-t border-ink-800 py-10 text-sm text-ink-400 flex flex-wrap items-center justify-between gap-4">
-        <div class="font-mono">
-          © {new Date().getFullYear()} Adventures in Applications
+      <footer class="border-t border-rule pt-8 pb-16 text-sm text-ink-400 flex flex-wrap items-baseline justify-between gap-4">
+        <div>
+          © {new Date().getFullYear()} Adventures in Applications. Kim Sprott, Arizona.
         </div>
-        <div class="flex items-center gap-6">
-          <a href="mailto:kimsprott@icloud.com" class="hover:text-ink-100 transition">kimsprott@icloud.com</a>
-          <a href="https://github.com/SuitYourPartner-git" class="hover:text-ink-100 transition" rel="noopener">GitHub</a>
-        </div>
+        <a href="mailto:kimsprott@icloud.com" class="hover:text-accent transition">
+          kimsprott@icloud.com
+        </a>
       </footer>
     </div>
   </body>
