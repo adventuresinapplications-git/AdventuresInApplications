@@ -19,6 +19,7 @@ const canonical = new URL(path, Astro.site).toString();
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="pfrj7KvnU8YqjXxzPLCB7LWvQ1mUOBD1caCUe0Z18T8" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -44,7 +45,7 @@ const canonical = new URL(path, Astro.site).toString();
     })} />
   </head>
   <body>
-    <div class="mx-auto max-w-2xl px-6">
+    <div class="mx-auto max-w-4xl px-6">
       <header class="flex items-baseline justify-between pt-10 pb-16">
         <a href="/" class="font-serif text-lg text-ink-900 hover:text-accent transition">
           Adventures in Applications
@@ -60,7 +61,7 @@ const canonical = new URL(path, Astro.site).toString();
         <slot />
       </main>
 
-      <footer class="border-t border-rule pt-8 pb-16 text-sm text-ink-400 flex flex-wrap items-baseline justify-between gap-4">
+      <footer class="border-t-2 border-ink-900 pt-8 pb-16 text-sm text-ink-500 flex flex-wrap items-baseline justify-between gap-4">
         <div>
           © {new Date().getFullYear()} Adventures in Applications. Kim Sprott, Arizona.
         </div>

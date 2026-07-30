@@ -1,42 +1,31 @@
 ---
 import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
 import { getCollection } from "astro:content";
 
 const apps = (await getCollection("apps"))
   .sort((a, b) => a.data.order - b.data.order);
-
-const num = (i: number) => String(i + 1).padStart(2, "0");
-
-const statusLabel = {
-  shipped: "Shipped",
-  building: "In progress",
-  roadmap: "On the roadmap",
-  media: "Media property",
-};
 ---
 <Base title="All apps. Adventures in Applications." path="/apps">
-  <h1 class="font-serif text-5xl md:text-6xl text-ink-900 leading-[1.05]">
-    All apps.
-  </h1>
-  <p class="mt-6 text-lg text-ink-500 leading-relaxed max-w-md">
-    Every product built or in progress under the Adventures in Applications umbrella.
-  </p>
-
-  <section class="mt-16">
-    {apps.map((app, i) => {
-      const slug = app.id.replace(/\.mdx$/, "");
-      return (
-        <a href={`/apps/${slug}`} class="index-row">
-          <span class="index-num">{num(i)}</span>
-          <div class="index-body">
-            <div class="index-heading">
-              <span class="index-name">{app.data.name}.</span>
-              <span class="index-status">{statusLabel[app.data.status]}</span>
-            </div>
-            <p class="index-tagline">{app.data.tagline}</p>
-          </div>
-        </a>
-      );
-    })}
+  <section class="max-w-2xl">
+    <h1 class="font-serif text-5xl md:text-6xl text-ink-900 leading-[1.05]">
+      All apps.
+    </h1>
+    <p class="mt-6 text-lg text-ink-500 leading-relaxed">
+      Every product built or in progress under the Adventures in Applications umbrella.
+    </p>
   </section>
+
+  <div class="mt-16 product-grid product-grid-3">
+    {apps.map((app) => (
+      <ProductCard
+        slug={app.id.replace(/\.mdx$/, "")}
+        name={app.data.name}
+        tagline={app.data.tagline}
+        status={app.data.status}
+        category={app.data.category}
+        accent={app.data.accent}
+      />
+    ))}
+  </div>
 </Base>

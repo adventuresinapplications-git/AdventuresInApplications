@@ -1,0 +1,29 @@
+---
+interface Props {
+  slug: string;
+  name: string;
+  tagline: string;
+  status: "shipped" | "building" | "roadmap" | "media";
+  category: string;
+  accent: string;
+}
+const { slug, name, tagline, status, category, accent } = Astro.props;
+
+const statusLabel = {
+  shipped: "Shipped",
+  building: "In progress",
+  roadmap: "On the roadmap",
+  media: "Media",
+}[status];
+---
+<a href={`/apps/${slug}`} class="product-card" style={`--product-accent: ${accent}`}>
+  <div class="product-card-meta">
+    <span>{category}</span>
+    <span class="product-card-status">{statusLabel}</span>
+  </div>
+  <h3 class="product-card-name">{name}.</h3>
+  <p class="product-card-tagline">{tagline}</p>
+  <span class="product-card-link">
+    Read <span class="product-card-arrow">→</span>
+  </span>
+</a>

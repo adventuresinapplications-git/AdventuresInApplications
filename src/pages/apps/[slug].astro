@@ -3,23 +3,21 @@ import Base from "../../layouts/Base.astro";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
-  const apps = (await getCollection("apps"))
-    .sort((a, b) => a.data.order - b.data.order);
-  return apps.map((app, i) => ({
+  const apps = await getCollection("apps");
+  return apps.map((app) => ({
     params: { slug: app.id.replace(/\.mdx$/, "") },
-    props: { app, index: i },
+    props: { app },
   }));
 }
 
-const { app, index } = Astro.props;
+const { app } = Astro.props;
 const { Content } = await render(app);
-const numStr = String(index + 1).padStart(2, "0");
 
 const statusLabel = {
   shipped: "Shipped",
   building: "In progress",
   roadmap: "On the roadmap",
-  media: "Media property",
+  media: "Media",
 }[app.data.status];
 ---
 <Base
@@ -27,19 +25,20 @@ const statusLabel = {
   description={app.data.tagline}
   path={`/apps/${app.id.replace(/\.mdx$/, "")}`}
 >
-  <article class="pb-8">
+  <article class="pb-8" style={`--product-accent: ${app.data.accent}`}>
     <a href="/" class="text-sm text-ink-400 hover:text-accent transition">
       ← Adventures in Applications
     </a>
 
-    <div class="mt-12 flex items-baseline gap-6 text-xs uppercase tracking-widest text-ink-400 tabular">
-      <span>{numStr}</span>
-      <span>{statusLabel}</span>
+    <div class="article-accent-strip mt-12"></div>
+
+    <div class="flex items-baseline gap-5 text-xs uppercase tracking-widest text-ink-400">
+      <span style={`color: ${app.data.accent}; font-weight: 600;`}>{statusLabel}</span>
       <span>{app.data.category}</span>
       {app.data.codename && <span>Codename: {app.data.codename}</span>}
     </div>
 
-    <h1 class="mt-4 font-serif text-5xl md:text-6xl text-ink-900 leading-[1.05]">
+    <h1 class="mt-3 font-serif text-5xl md:text-6xl text-ink-900 leading-[1.05]">
       {app.data.name}.
     </h1>
 
@@ -56,7 +55,7 @@ const statusLabel = {
         {app.data.url && (
           <div>
             <div class="text-xs uppercase tracking-widest text-ink-400 mb-2">Live at</div>
-            <a href={app.data.url} class="text-accent hover:text-accent-hover break-all" rel="noopener">
+            <a href={app.data.url} class="break-all" style={`color: ${app.data.accent};`} rel="noopener">
               {app.data.url.replace(/^https?:\/\//, "")}
             </a>
           </div>

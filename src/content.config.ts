@@ -12,6 +12,7 @@ const apps = defineCollection({
     url: z.string().url().optional(),
     repo: z.string().url().optional(),
     order: z.number().default(100),
+    accent: z.string().default("#a63d1c"),
     stack: z.array(z.string()).default([]),
   }),
 });

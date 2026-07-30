@@ -1,59 +1,82 @@
 ---
 import Base from "../layouts/Base.astro";
+import ProductCard from "../components/ProductCard.astro";
 import { getCollection } from "astro:content";
 
 const apps = (await getCollection("apps"))
   .sort((a, b) => a.data.order - b.data.order);
 
-const num = (i: number) => String(i + 1).padStart(2, "0");
-
-const statusLabel = {
-  shipped: "Shipped",
-  building: "In progress",
-  roadmap: "On the roadmap",
-  media: "Media property",
-};
+const shipped = apps.filter((a) => a.data.status === "shipped");
+const building = apps.filter((a) => a.data.status === "building");
+const rest = apps.filter((a) => a.data.status === "roadmap" || a.data.status === "media");
 ---
 <Base
   title="Adventures in Applications"
   description="A portfolio of independent software products by Kim Sprott. Bridge learning, dive logging, consumer-law tools, marketplaces, and more."
 >
-  <section>
+  <section class="max-w-2xl">
     <h1 class="font-serif text-5xl md:text-6xl text-ink-900 leading-[1.05]">
       Adventures in Applications.
     </h1>
-    <p class="mt-8 text-lg text-ink-500 leading-relaxed max-w-md">
+    <p class="mt-8 text-lg text-ink-500 leading-relaxed">
       A portfolio of independent software products by Kim Sprott, built in Arizona, one at a time.
     </p>
   </section>
 
-  <section class="mt-20">
-    <div class="index-row">
-      <span class="index-num">00</span>
-      <div class="index-body">
-        <div class="index-heading">
-          <span class="index-name">The thesis.</span>
-        </div>
-        <p class="index-tagline">
-          Pick problems where one focused operator can outbuild a whole team, because the interesting work is in getting the details right, not coordinating around them. Ship the small set that meets that bar. Do not ship the rest.
-        </p>
+  {shipped.length > 0 && (
+    <section class="mt-20">
+      <h2 class="section-header">Shipped.</h2>
+      <p class="section-subheader">Public, usable today.</p>
+      <div class="product-grid">
+        {shipped.map((app) => (
+          <ProductCard
+            slug={app.id.replace(/\.mdx$/, "")}
+            name={app.data.name}
+            tagline={app.data.tagline}
+            status={app.data.status}
+            category={app.data.category}
+            accent={app.data.accent}
+          />
+        ))}
       </div>
-    </div>
+    </section>
+  )}
 
-    {apps.map((app, i) => {
-      const slug = app.id.replace(/\.mdx$/, "");
-      return (
-        <a href={`/apps/${slug}`} class="index-row">
-          <span class="index-num">{num(i)}</span>
-          <div class="index-body">
-            <div class="index-heading">
-              <span class="index-name">{app.data.name}.</span>
-              <span class="index-status">{statusLabel[app.data.status]}</span>
-            </div>
-            <p class="index-tagline">{app.data.tagline}</p>
-          </div>
-        </a>
-      );
-    })}
-  </section>
+  {building.length > 0 && (
+    <section class="mt-16">
+      <h2 class="section-header">In progress.</h2>
+      <p class="section-subheader">Real code, real users. Not yet public.</p>
+      <div class="product-grid product-grid-3">
+        {building.map((app) => (
+          <ProductCard
+            slug={app.id.replace(/\.mdx$/, "")}
+            name={app.data.name}
+            tagline={app.data.tagline}
+            status={app.data.status}
+            category={app.data.category}
+            accent={app.data.accent}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  {rest.length > 0 && (
+    <section class="mt-16">
+      <h2 class="section-header">Roadmap and media.</h2>
+      <p class="section-subheader">On the plan, or shipping under a different format.</p>
+      <div class="product-grid">
+        {rest.map((app) => (
+          <ProductCard
+            slug={app.id.replace(/\.mdx$/, "")}
+            name={app.data.name}
+            tagline={app.data.tagline}
+            status={app.data.status}
+            category={app.data.category}
+            accent={app.data.accent}
+          />
+        ))}
+      </div>
+    </section>
+  )}
 </Base>
