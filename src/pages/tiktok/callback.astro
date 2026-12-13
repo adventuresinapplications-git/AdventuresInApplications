@@ -1,0 +1,54 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="TikTok OAuth Callback. Adventures in Applications." path="/tiktok/callback">
+  <article>
+    <h1 class="font-serif text-5xl md:text-6xl text-ink-900 leading-[1.05]">
+      TikTok OAuth.
+    </h1>
+    <div class="h1-rule"></div>
+
+    <div class="mt-12 editorial">
+      <p>
+        This page receives the one-time authorization code from TikTok's OAuth consent screen. It is used only by the operator of the BR TikTok Mirror application; regular visitors have nothing to do here.
+      </p>
+
+      <p>
+        If you reached this page by mistake, you can safely close the tab.
+      </p>
+
+      <div id="oauth-code-box" style="display:none; margin-top: 2rem; padding: 1.5rem; border: 2px solid #065f46; border-radius: 8px; background: #ecfdf5;">
+        <h2 style="margin-top: 0;">Authorization code received</h2>
+        <p style="margin: 0.5rem 0;">
+          Copy the code below and paste it into your terminal when prompted by the <code>tiktok_oauth_setup</code> script:
+        </p>
+        <pre id="oauth-code" style="padding: 1rem; background: #022c22; color: #a7f3d0; border-radius: 4px; word-break: break-all; white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; font-size: 0.95rem;"></pre>
+        <p id="state-display" style="margin: 0.5rem 0; color: #065f46; font-size: 0.9rem;"></p>
+      </div>
+
+      <div id="error-box" style="display:none; margin-top: 2rem; padding: 1.5rem; border: 2px solid #991b1b; border-radius: 8px; background: #fef2f2;">
+        <h2 style="margin-top: 0;">OAuth error</h2>
+        <p id="error-message" style="margin: 0.5rem 0;"></p>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<script is:inline>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get('code');
+  var state = params.get('state');
+  var error = params.get('error');
+  var errorDescription = params.get('error_description');
+
+  if (code) {
+    document.getElementById('oauth-code-box').style.display = 'block';
+    document.getElementById('oauth-code').textContent = code;
+    document.getElementById('state-display').textContent = 'state: ' + (state || '(none)');
+  } else if (error) {
+    document.getElementById('error-box').style.display = 'block';
+    document.getElementById('error-message').textContent = error + (errorDescription ? ': ' + errorDescription : '');
+  }
+})();
+</script>
